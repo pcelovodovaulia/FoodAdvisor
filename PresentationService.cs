@@ -37,7 +37,15 @@ public class PresentationService
 
     public void ShowTikTokFormat(Recipe recipe)
     {
-        Console.WriteLine($"=== Видео-рецепт: {recipe.Title} ===");
-        Console.WriteLine($"Ссылка на видео: {recipe.VideoUrl}");
+        Console.WriteLine($"=== Видео-рецепт (TikTok): {recipe.Title} ===");
+        Console.WriteLine($"Ссылка: {recipe.VideoUrl}");
+        Console.WriteLine("Воспроизведение...");
+
+        foreach (var step in recipe.Steps)
+        {
+            Console.WriteLine($"* Кадр: {step}");
+            System.Threading.Thread.Sleep(300); // Задержка для имитации видео
+        }
+        Console.WriteLine("[Конец ролика]");
     }
 }
