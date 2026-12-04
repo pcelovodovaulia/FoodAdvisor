@@ -34,4 +34,31 @@ public class PresentationService
 			Console.WriteLine($"// Комментарий шефа: не торопись на этом этапе!"); // Доп. текст
 		}
 	}
+
+    /// <summary>
+    /// Показывает рецепт в формате короткого видео (TikTok).
+    /// </summary>
+    public void ShowTikTokFormat(Recipe recipe)
+    {
+        if (recipe == null) return; // если рецепта нет - выходим
+
+        // проверяем, есть ли вообще видео
+        if (string.IsNullOrEmpty(recipe.VideoUrl))
+        {
+            Console.WriteLine("Видео для этого рецепта недоступно.");
+            return;
+        }
+
+        Console.WriteLine($"=== Видео-рецепт (TikTok): {recipe.Title} ===");
+        Console.WriteLine($"Ссылка: {recipe.VideoUrl}");
+        Console.WriteLine("Воспроизведение...");
+
+        // выводим шаги как кадры
+        foreach (var step in recipe.Steps)
+        {
+            Console.WriteLine($"* Кадр: {step}");
+            System.Threading.Thread.Sleep(300);
+        }
+        Console.WriteLine("[Конец ролика]");
+    }
 }
