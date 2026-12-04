@@ -35,9 +35,14 @@ public class PresentationService
 		}
 	}
 
+    /// <summary>
+    /// Показывает рецепт в формате короткого видео (TikTok).
+    /// </summary>
     public void ShowTikTokFormat(Recipe recipe)
     {
-        if (recipe == null) return;
+        if (recipe == null) return; // если рецепта нет - выходим
+
+        // проверяем, есть ли вообще видео
         if (string.IsNullOrEmpty(recipe.VideoUrl))
         {
             Console.WriteLine("Видео для этого рецепта недоступно.");
@@ -48,6 +53,7 @@ public class PresentationService
         Console.WriteLine($"Ссылка: {recipe.VideoUrl}");
         Console.WriteLine("Воспроизведение...");
 
+        // выводим шаги как кадры
         foreach (var step in recipe.Steps)
         {
             Console.WriteLine($"* Кадр: {step}");
