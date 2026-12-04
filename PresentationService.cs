@@ -37,6 +37,7 @@ public class PresentationService
 
     public void ShowTikTokFormat(Recipe recipe)
     {
-        throw new NotImplementedException();
+        Console.WriteLine($"=== ¬идео-рецепт: {recipe.Title} ===");
+        Console.WriteLine($"—сылка на видео: {recipe.VideoUrl}");
     }
 }
