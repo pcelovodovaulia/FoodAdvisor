@@ -7,6 +7,18 @@ public class PresentationService
 {
 	public void ShowStepByStep(Recipe recipe)
 	{
+		if (recipe == null)
+		{
+			Console.WriteLine("Ошибка: рецепт не найден.");
+			return;
+		}
+
+		if (recipe.Steps == null || recipe.Steps.Count == 0)
+		{
+			Console.WriteLine("В этом рецепте пока нет пошаговых инструкций.");
+			return;
+		}
+
 		Console.WriteLine($"=== Пошаговый рецепт: {recipe.Title} ===");
 		for (int i = 0; i < recipe.Steps.Count; i++)
 		{
