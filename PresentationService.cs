@@ -34,4 +34,9 @@ public class PresentationService
 			Console.WriteLine($"// Комментарий шефа: не торопись на этом этапе!"); // Доп. текст
 		}
 	}
+
+    public void ShowTikTokFormat(Recipe recipe)
+    {
+        throw new NotImplementedException();
+    }
 }
