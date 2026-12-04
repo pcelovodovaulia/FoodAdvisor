@@ -10,7 +10,9 @@ public class PresentationService
 		Console.WriteLine($"=== Пошаговый рецепт: {recipe.Title} ===");
 		for (int i = 0; i < recipe.Steps.Count; i++)
 		{
-			Console.WriteLine($"Шаг {i + 1}: {recipe.Steps[i]}");
+			Console.WriteLine($"\n[Картинка: Шаг {i + 1}]");
+			Console.WriteLine($"Действие: {recipe.Steps[i]}");
+			Console.WriteLine($"// Комментарий шефа: не торопись на этом этапе!");
 		}
 	}
 }
