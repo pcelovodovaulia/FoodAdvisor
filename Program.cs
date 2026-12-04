@@ -1,4 +1,4 @@
-using System;
+п»їusing System;
 using System.Collections.Generic;
 using FoodAdvisor;
 
@@ -8,21 +8,21 @@ namespace FoodAdvisor
     {
         static void Main(string[] args)
         {
-            // 1. Создаем тестовые данные
+            // 1. РЎРѕР·РґР°РµРј С‚РµСЃС‚РѕРІС‹Рµ РґР°РЅРЅС‹Рµ
             var recipes = new List<Recipe>
             {
                 new Recipe {
-                    Title = "Тирамису из греческого йогурта с белевской пастилой",
-                    Ingredients = { new Ingredient("греческий йогурт"), new Ingredient("пастила"), new Ingredient("какао") },
-                    Steps = { "Смешать йогурт с пастилой", "Посыпать какао", "Убрать в холод на час" },
-                    Tags = { "сладкое", "десерт" },
+                    Title = "РўРёСЂР°РјРёСЃСѓ РёР· РіСЂРµС‡РµСЃРєРѕРіРѕ Р№РѕРіСѓСЂС‚Р° СЃ Р±РµР»РµРІСЃРєРѕР№ РїР°СЃС‚РёР»РѕР№",
+                    Ingredients = { new Ingredient("РіСЂРµС‡РµСЃРєРёР№ Р№РѕРіСѓСЂС‚"), new Ingredient("РїР°СЃС‚РёР»Р°"), new Ingredient("РєР°РєР°Рѕ") },
+                    Steps = { "РЎРјРµС€Р°С‚СЊ Р№РѕРіСѓСЂС‚ СЃ РїР°СЃС‚РёР»РѕР№", "РџРѕСЃС‹РїР°С‚СЊ РєР°РєР°Рѕ", "РЈР±СЂР°С‚СЊ РІ С…РѕР»РѕРґ РЅР° С‡Р°СЃ" },
+                    Tags = { "СЃР»Р°РґРєРѕРµ", "РґРµСЃРµСЂС‚" },
                     VideoUrl = "https://tiktok.com/tiramisu"
                 },
                 new Recipe {
-                    Title = "Острый куриный суп",
-                    Ingredients = { new Ingredient("курица"), new Ingredient("перец чили"), new Ingredient("лук") },
-                    Steps = { "Сварить бульон", "Добавить чили", "Варить 15 мин" },
-                    Tags = { "острое", "обед" },
+                    Title = "РћСЃС‚СЂС‹Р№ РєСѓСЂРёРЅС‹Р№ СЃСѓРї",
+                    Ingredients = { new Ingredient("РєСѓСЂРёС†Р°"), new Ingredient("РїРµСЂРµС† С‡РёР»Рё"), new Ingredient("Р»СѓРє") },
+                    Steps = { "РЎРІР°СЂРёС‚СЊ Р±СѓР»СЊРѕРЅ", "Р”РѕР±Р°РІРёС‚СЊ С‡РёР»Рё", "Р’Р°СЂРёС‚СЊ 15 РјРёРЅ" },
+                    Tags = { "РѕСЃС‚СЂРѕРµ", "РѕР±РµРґ" },
                     VideoUrl = "https://tiktok.com/spicy-soup"
                 }
             };
@@ -30,22 +30,30 @@ namespace FoodAdvisor
             var recService = new RecipeService();
             var presentService = new PresentationService();
 
-            // 2. Тестируем поиск по ингредиентам (функция Участника 1)
-            Console.WriteLine("--- Поиск по ингредиентам (курица, чили) ---");
-            var found = recService.FindByIngredients(recipes, new List<string> { "курица", "чили" });
-            foreach (var r in found) Console.WriteLine($"Найдено: {r.Title}");
+            // 2. РўРµСЃС‚РёСЂСѓРµРј РїРѕРёСЃРє РїРѕ РёРЅРіСЂРµРґРёРµРЅС‚Р°Рј (С„СѓРЅРєС†РёСЏ РЈС‡Р°СЃС‚РЅРёРєР° 1)
+            Console.WriteLine("--- РџРѕРёСЃРє РїРѕ РёРЅРіСЂРµРґРёРµРЅС‚Р°Рј (РєСѓСЂРёС†Р°, С‡РёР»Рё) ---");
+            var found = recService.FindByIngredients(recipes, new List<string> { "РєСѓСЂРёС†Р°", "С‡РёР»Рё" });
 
-            // 3. Тестируем пошаговый формат (функция Участника 2)
+            if (found.Count == 0)
+            {
+                Console.WriteLine("РќРёС‡РµРіРѕ РЅРµ РЅР°Р№РґРµРЅРѕ.");
+            }
+            else
+            {
+                foreach (var r in found) Console.WriteLine($"РќР°Р№РґРµРЅРѕ: {r.Title}");
+            }
+
+            // 3. РўРµСЃС‚РёСЂСѓРµРј РїРѕС€Р°РіРѕРІС‹Р№ С„РѕСЂРјР°С‚ (С„СѓРЅРєС†РёСЏ РЈС‡Р°СЃС‚РЅРёРєР° 2)
             if (found.Count > 0)
             {
-                Console.WriteLine("\n--- Пошаговый рецепт ---");
+                Console.WriteLine("\n--- РџРѕС€Р°РіРѕРІС‹Р№ СЂРµС†РµРїС‚ ---");
                 presentService.ShowStepByStep(found[0]);
 
-                Console.WriteLine("\n--- Формат TikTok ---");
+                Console.WriteLine("\n--- Р¤РѕСЂРјР°С‚ TikTok ---");
                 presentService.ShowTikTokFormat(found[0]);
             }
 
-            Console.WriteLine("\nНажмите любую клавишу для выхода...");
+            Console.WriteLine("\nРќР°Р¶РјРёС‚Рµ Р»СЋР±СѓСЋ РєР»Р°РІРёС€Сѓ РґР»СЏ РІС‹С…РѕРґР°...");
             Console.ReadKey();
         }
     }

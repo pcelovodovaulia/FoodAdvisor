@@ -1,0 +1,15 @@
+C:\Users\Nomin\FoodAdvisor\obj\Debug\net9.0\FoodAdvisor.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Nomin\FoodAdvisor\obj\Debug\net9.0\FoodAdvisor.AssemblyInfoInputs.cache
+C:\Users\Nomin\FoodAdvisor\obj\Debug\net9.0\FoodAdvisor.AssemblyInfo.cs
+C:\Users\Nomin\FoodAdvisor\obj\Debug\net9.0\FoodAdvisor.csproj.CoreCompileInputs.cache
+C:\Users\Nomin\FoodAdvisor\obj\Debug\net9.0\FoodAdvisor.sourcelink.json
+C:\Users\Nomin\FoodAdvisor\bin\Debug\net9.0\FoodAdvisor.exe
+C:\Users\Nomin\FoodAdvisor\bin\Debug\net9.0\FoodAdvisor.deps.json
+C:\Users\Nomin\FoodAdvisor\bin\Debug\net9.0\FoodAdvisor.runtimeconfig.json
+C:\Users\Nomin\FoodAdvisor\bin\Debug\net9.0\FoodAdvisor.dll
+C:\Users\Nomin\FoodAdvisor\bin\Debug\net9.0\FoodAdvisor.pdb
+C:\Users\Nomin\FoodAdvisor\obj\Debug\net9.0\FoodAdvisor.dll
+C:\Users\Nomin\FoodAdvisor\obj\Debug\net9.0\refint\FoodAdvisor.dll
+C:\Users\Nomin\FoodAdvisor\obj\Debug\net9.0\FoodAdvisor.pdb
+C:\Users\Nomin\FoodAdvisor\obj\Debug\net9.0\FoodAdvisor.genruntimeconfig.cache
+C:\Users\Nomin\FoodAdvisor\obj\Debug\net9.0\ref\FoodAdvisor.dll
