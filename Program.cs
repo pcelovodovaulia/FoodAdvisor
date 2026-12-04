@@ -34,6 +34,17 @@ namespace FoodAdvisor
             Console.WriteLine("--- Поиск по ингредиентам (курица, чили) ---");
             var found = recService.FindByIngredients(recipes, new List<string> { "курица", "чили" });
             foreach (var r in found) Console.WriteLine($"Найдено: {r.Title}");
+
+            // 3. Тестируем пошаговый формат (функция Участника 2)
+            if (found.Count > 0)
+            {
+                Console.WriteLine("\n--- Пошаговый рецепт ---");
+                presentService.ShowStepByStep(found[0]);
+
+                Console.WriteLine("\n--- Формат TikTok ---");
+                presentService.ShowTikTokFormat(found[0]);
+            }
+
             Console.WriteLine("\nНажмите любую клавишу для выхода...");
             Console.ReadKey();
         }
