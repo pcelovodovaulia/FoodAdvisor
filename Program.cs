@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 namespace FoodAdvisor;
 
 public class Recipe
@@ -13,3 +14,4 @@ public class Recipe
 using FoodAdvisor;
 
 Console.WriteLine("Программу запустила Юля");
+Console.WriteLine("Программу запустил Участник 2");
