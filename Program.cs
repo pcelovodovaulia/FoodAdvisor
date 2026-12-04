@@ -12,4 +12,4 @@ public class Recipe
 
 using FoodAdvisor;
 
-Console.WriteLine("FoodAdvisor запущен");
+Console.WriteLine("Программу запустила Юля");
